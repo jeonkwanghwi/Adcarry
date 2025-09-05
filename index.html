@@ -288,33 +288,34 @@
     </div>
 
     <script>
-        // --- 데이터 영역 ---
-        const championData = [
-            // 원딜 챔피언
-            { "id": "draven", "name": "드레이븐", "role": "adc", "goodAgainst": ["이즈리얼", "카이사", "스몰더", "시비르", "아펠리오스"], "badAgainst": ["케이틀린", "애쉬", "바루스", "사미라"], "goodWith": ["쓰레쉬", "노틸러스", "레오나", "블리츠크랭크", "파이크", "렐"] },
-            { "id": "lucian", "name": "루시안", "role": "adc", "goodAgainst": ["베인", "시비르", "카이사", "아펠리오스"], "badAgainst": ["드레이븐", "케이틀린", "애쉬", "바루스"], "goodWith": ["나미", "밀리오", "브라움", "레오나", "쓰레쉬", "노틸러스"] },
-            { "id": "missFortune", "name": "미스 포츈", "role": "adc", "goodAgainst": ["진", "애쉬", "시비르", "코그모"], "badAgainst": ["루시안", "이즈리얼", "사미라", "드레이븐", "자야"], "goodWith": ["레오나", "아무무", "노틸러스", "세라핀", "마오카이", "럭스"] },
-            { "id": "varus", "name": "바루스", "role": "adc", "goodAgainst": ["스몰더", "코그모", "시비르", "케이틀린", "애쉬"], "badAgainst": ["루시안", "이즈리얼", "칼리스타", "드레이븐", "사미라"], "goodWith": ["쓰레쉬", "노틸러스", "탐 켄치", "브라움", "카르마", "럭스"] },
-            { "id": "vayne", "name": "베인", "role": "adc", "goodAgainst": ["코그모", "스몰더", "시비르", "카이사"], "badAgainst": ["케이틀린", "드레이븐", "애쉬", "루시안", "칼리스타"], "goodWith": ["룰루", "나미", "밀리오", "잔나", "브라움", "탐 켄치"] },
-            { "id": "samira", "name": "사미라", "role": "adc", "goodAgainst": ["이즈리얼", "시비르", "자야", "진", "아펠리오스"], "badAgainst": ["드레이븐", "케이틀린", "애쉬", "칼리스타", "베인"], "goodWith": ["렐", "알리스타", "레오나", "노틸러스", "쓰레쉬", "라칸"] },
-            { "id": "smolder", "name": "스몰더", "role": "adc", "goodAgainst": ["코그모", "아펠리오스", "베인"], "badAgainst": ["드레이븐", "루시안", "케이틀린", "칼리스타", "트리스타나", "바루스"], "goodWith": ["밀리오", "유미", "소라카", "잔나", "노틸러스", "렐"] },
-            { "id": "sivir", "name": "시비르", "role": "adc", "goodAgainst": ["케이틀린", "진", "이즈리얼", "자야"], "badAgainst": ["드레이븐", "징크스", "애쉬", "바루스", "트위치, 칼리스타"], "goodWith": ["유미", "카르마", "럭스", "제라스", "마오카이", "아무무"] },
-            { "id": "aphelios", "name": "아펠리오스", "role": "adc", "goodAgainst": ["카이사", "징크스", "시비르"], "badAgainst": ["드레이븐", "트리스타나", "루시안", "케이틀린", "사미라"], "goodWith": ["쓰레쉬", "노틸러스", "레오나", "아무무", "룰루", "브라움"] },
-            { "id": "yunara", "name": "유나라", "role": "adc", "goodAgainst": ["칼리스타", "애쉬", "징크스", "베인",], "badAgainst": ["드레이븐", "루시안", "트리스타나", "사미라"], "goodWith": ["브라움", "밀리오", "블리츠크랭크"] },
-            { "id": "ashe", "name": "애쉬", "role": "adc", "goodAgainst": ["베인", "코그모", "시비르", "진", "칼리스타"], "badAgainst": ["루시안", "제리", "징크스", "사미라", "트리스타나"], "goodWith": ["브라움", "카르마", "럭스", "제라스", "자이라", "레오나"] },
-            { "id": "ezreal", "name": "이즈리얼", "role": "adc", "goodAgainst": ["애쉬", "진", "징크스", "코그모", "케이틀린"], "badAgainst": ["드레이븐", "칼리스타", "사미라", "시비르", "루시안"], "goodWith": ["카르마", "럭스", "제라스", "자이라", "유미", "소나"] },
-            { "id": "xayah", "name": "자야", "role": "adc", "goodAgainst": ["카이사", "사미라", "트리스타나", "루시안", "칼리스타"], "badAgainst": ["케이틀린", "애쉬", "바루스", "징크스", "시비르"], "goodWith": ["라칸", "레오나", "노틸러스", "쓰레쉬", "렐", "잔나"] },
-            { "id": "zeri", "name": "제리", "role": "adc", "goodAgainst": ["이즈리얼", "진", "애쉬", "징크스"], "badAgainst": ["드레이븐", "루시안", "칼리스타", "사미라"], "goodWith": ["룰루", "유미", "밀리오", "질리언", "카르마", "소나"] },
-            { "id": "jhin", "name": "진", "role": "adc", "goodAgainst": ["애쉬", "미스 포츈", "제리", "이즈리얼"], "badAgainst": ["루시안", "트리스타나", "제리", "시비르", "사미라"], "goodWith": ["럭스", "모르가나", "자이라", "제라스", "카르마", "레오나"] },
-            { "id": "jinx", "name": "징크스", "role": "adc", "goodAgainst": ["베인", "시비르", "코그모", "자야", "애쉬"], "badAgainst": ["드레이븐", "루시안", "케이틀린", "칼리스타", "사미라"], "goodWith": ["쓰레쉬", "블리츠크랭크", "노틸러스", "레오나", "브라움", "탐 켄치"] },
-            { "id": "kaisa", "name": "카이사", "role": "adc", "goodAgainst": ["베인", "시비르", "트위치", "코그모"], "badAgainst": ["케이틀린", "애쉬", "바루스", "드레이븐", "자야"], "goodWith": ["노틸러스", "레오나", "알리스타", "렐", "라칸", "쓰레쉬"] },
-            { "id": "kalista", "name": "칼리스타", "role": "adc", "goodAgainst": ["이즈리얼", "애쉬", "코그모", "스몰더", "베인", "시비르"], "badAgainst": ["루시안", "드레이븐", "사미라", "자야", "케이틀린", "유나라"], "goodWith": ["레나타 글라스크", "노틸러스", "쓰레쉬", "알리스타", "렐", "브라움"] },
-            { "id": "caitlyn", "name": "케이틀린", "role": "adc", "goodAgainst": ["베인", "카이사", "코그모", "사미라", "드레이븐", "루시안"], "badAgainst": ["징크스", "시비르", "바루스", "이즈리얼", "트위치"], "goodWith": ["모르가나", "럭스", "자이라", "카르마", "쓰레쉬", "레오나"] },
-            { "id": "kogmaw", "name": "코그모", "role": "adc", "goodAgainst": ["아펠리오스", "카이사", "시비르"], "badAgainst": ["드레이븐", "트리스타나", "루시안", "사미라", "칼리스타", "징크스"], "goodWith": ["룰루", "밀리오", "잔나", "브라움", "탐 켄치", "소라카"] },
-            { "id": "tristana", "name": "트리스타나", "role": "adc", "goodAgainst": ["코그모", "징크스", "스몰더", "트위치", "베인"], "badAgainst": ["드레이븐", "자야", "사미라", "케이틀린", "칼리스타"], "goodWith": ["레오나", "노틸러스", "알리스타", "렐", "쓰레쉬", "브라움"] },
-            { "id": "twitch", "name": "트위치", "role": "adc", "goodAgainst": ["애쉬", "진", "코그모", "케이틀린"], "badAgainst": ["드레이븐", "루시안", "칼리스타", "사미라", "카이사"], "goodWith": ["룰루", "유미", "레나타 글라스크", "브라움", "쓰레쉬", "블리츠크랭크"] },
-            
-            // 서포터 챔피언
+        // --- 데이터 영역 (리팩터링) ---
+        // 1) 모든 챔피언 메타데이터를 한 곳에서 관리
+        const champions = [
+            // 원딜
+            { id: 'draven', name: '드레이븐', role: 'adc' },
+            { id: 'lucian', name: '루시안', role: 'adc' },
+            { id: 'missFortune', name: '미스 포츈', role: 'adc' },
+            { id: 'varus', name: '바루스', role: 'adc' },
+            { id: 'vayne', name: '베인', role: 'adc' },
+            { id: 'samira', name: '사미라', role: 'adc' },
+            { id: 'smolder', name: '스몰더', role: 'adc' },
+            { id: 'sivir', name: '시비르', role: 'adc' },
+            { id: 'aphelios', name: '아펠리오스', role: 'adc' },
+            { id: 'yunara', name: '유나라', role: 'adc' },
+            { id: 'ashe', name: '애쉬', role: 'adc' },
+            { id: 'ezreal', name: '이즈리얼', role: 'adc' },
+            { id: 'xayah', name: '자야', role: 'adc' },
+            { id: 'zeri', name: '제리', role: 'adc' },
+            { id: 'jhin', name: '진', role: 'adc' },
+            { id: 'jinx', name: '징크스', role: 'adc' },
+            { id: 'kaisa', name: '카이사', role: 'adc' },
+            { id: 'kalista', name: '칼리스타', role: 'adc' },
+            { id: 'caitlyn', name: '케이틀린', role: 'adc' },
+            { id: 'kogmaw', name: '코그모', role: 'adc' },
+            { id: 'tristana', name: '트리스타나', role: 'adc' },
+            { id: 'twitch', name: '트위치', role: 'adc' },
+
+            // 서포터
             { id: 'nami', name: '나미', role: 'support' }, 
             { id: 'rakan', name: '라칸', role: 'support' },
             { id: 'renata', name: '레나타 글라스크', role: 'support' }, 
@@ -352,6 +353,159 @@
             { id: 'tahmKench', name: '탐 켄치', role: 'support' },
         ];
 
+        // 2) 이름 ↔ ID 매핑 도우미
+        const idByName = Object.fromEntries(champions.map(c => [c.name, c.id]));
+        const nameById = Object.fromEntries(champions.map(c => [c.id, c.name]));
+        const toIds = (names) => (names || []).map(n => idByName[n] || n.toLowerCase().replace(/\s/g, ''));
+
+        // 3) 원딜 상성 데이터
+        const matchupNames = {
+            // 드레이븐
+            draven: {
+                goodAgainst: [ '이즈리얼', '카이사', '스몰더', '시비르', '아펠리오스' ],
+                badAgainst: [ '케이틀린', '바루스', '루시안', '코그모', '이즈리얼', '카르마', '나미', '밀리오', '제라스', '럭스', '라칸', '브라움' ],
+                goodWith: [ '파이크', '노틸러스', '블리츠크랭크', '밀리오' ],
+            },
+            // 루시안
+            lucian: {
+                goodAgainst: [ '베인', '시비르', '카이사', '아펠리오스', '케이틀린', '애쉬', '바루스', '노틸러스', '룰루' ],
+                badAgainst: [ '드레이븐', '케이틀린', '애쉬', '바루스' ],
+                goodWith: [ '나미', '밀리오', '브라움', '유미', '레오나', '쓰레쉬', '노틸러스' ],
+            },
+            // 미스 포츈
+            missFortune: {
+                goodAgainst: [ '진', '애쉬', '시비르', '코그모' ],
+                badAgainst: [ '루시안', '칼리스타', '드레이븐', '케이틀린', '아펠리오스', '레오나', '렐', '파이크', '마오카이', '알리스타' ],
+                goodWith: [ '노틸러스', '레오나', '밀리오', '아무무', '블리츠크랭크' ],
+            },
+            // 바루스
+            varus: {
+                goodAgainst: [ '스몰더', '코그모', '시비르', '케이틀린', '애쉬' ],
+                badAgainst: [ '루시안', '이즈리얼', '칼리스타', '드레이븐', '사미라' ],
+                goodWith: [ '밀리오', '룰루', '노틸러스', '레오나', '레나타 글라스크' ],
+            },
+            // 베인
+            vayne: {
+                goodAgainst: [ '코그모', '스몰더', '시비르', '카이사' ],
+                badAgainst: [ '드레이븐', '케이틀린', '칼리스타', '애쉬', '바루스', '아펠리오스', '카르마', '럭스', '제라스', '브랜드', '벨코즈', '자이라' ],
+                goodWith: [ '밀리오', '브라움', '룰루', '쓰레쉬' ],
+            },
+            // 사미라
+            samira: {
+                goodAgainst: [ '이즈리얼', '시비르', '자야', '진', '아펠리오스' ],
+                badAgainst: [ '케이틀린', '코그모', '제리', '베인', '드레이븐', '알리스타', '노틸러스', '레오나', '브라움' ],
+                goodWith: [ '노틸러스', '알리스타', '레나타 글라스크', '아무무', '렐' ],
+            },
+            // 스몰더
+            smolder: {
+                goodAgainst: [ '코그모', '아펠리오스', '베인' ],
+                badAgainst: [ '드레이븐', '루시안', '케이틀린', '칼리스타', '트리스타나', '바루스' ],
+                goodWith: [ '밀리오', '유미', '소라카', '잔나', '노틸러스', '렐' ],
+            },
+            // 시비르
+            sivir: {
+                goodAgainst: [ '케이틀린', '진', '이즈리얼', '자야' ],
+                badAgainst: [ '이즈리얼', '진' ],
+                goodWith: [ '유미', '카르마', '럭스', '제라스', '마오카이', '아무무' ],
+            },
+            // 아펠리오스
+            aphelios: {
+                goodAgainst: [ '카이사', '징크스', '시비르' ],
+                badAgainst: [ '드레이븐', '바루스', '케이틀린', '루시안', '사미라', '제라스', '카르마', '라칸' ],
+                goodWith: [ '쓰레쉬', '룰루', '밀리오' ],
+            },
+            // 유나라
+            yunara: {
+                goodAgainst: [ '칼리스타', '애쉬', '징크스', '베인' ],
+                badAgainst: [ '드레이븐', '루시안', '트리스타나', '사미라' ],
+                goodWith: [ '브라움', '밀리오', '블리츠크랭크' ],
+            },
+            // 애쉬
+            ashe: {
+                goodAgainst: [ '베인', '코그모', '시비르', '진', '칼리스타' ],
+                badAgainst: [ '진', '드레이븐', '사미라', '유미', '브라움' ],
+                goodWith: [ '밀리오', '룰루', '탐 켄치' ],
+            },
+            // 이즈리얼
+            ezreal: {
+                goodAgainst: [ '애쉬', '진', '징크스', '코그모', '케이틀린' ],
+                badAgainst: [ '드레이븐', '칼리스타', '사미라', '시비르', '루시안', '케이틀린', '제리', '카이사', '코그모', '카르마'],
+                goodWith: [ '카르마', '럭스', '제라스', '자이라', '유미', '소나' ],
+            },
+            // 자야
+            xayah: {
+                goodAgainst: [ '카이사', '사미라', '트리스타나', '루시안', '칼리스타' ],
+                badAgainst: [ '드레이븐', '코그모', '바루스', '사미라', '애쉬', '트위치', '제라스', '럭스', '카르마', '밀리오', '룰루' ],
+                goodWith: [ '라칸', '노틸러스', '블리츠크랭크' ],
+            },
+            // 제리
+            zeri: {
+                goodAgainst: [ '이즈리얼', '진', '애쉬', '징크스' ],
+                badAgainst: [ '드레이븐', '케이틀린', '트리스타나', '칼리스타', '코그모', '제라스', '럭스', '카르마' ],
+                goodWith: [ '유미', '룰루', '노틸러스', '레오나' ],
+            },
+            // 진
+            jhin: {
+                goodAgainst: [ '애쉬', '미스 포츈', '제리', '이즈리얼' ],
+                badAgainst: [ '루시안', '트리스타나', '제리', '시비르', '사미라', '알리스타', '브라움', '레오나', '노틸러스' ],
+                goodWith: [ '럭스', '모르가나', '알리스타', '자이라', '제라스', '카르마', '레오나' ],
+            },
+            // 징크스
+            jinx: {
+                goodAgainst: [ '베인', '시비르', '코그모', '자야', '애쉬' ],
+                badAgainst: [ '드레이븐', '코그모', '루시안', '칼리스타', '바루스', '사미라', '트리스타나', '노틸러스', '블리츠크랭크', '아무무', '레오나', '파이크' ],
+                goodWith: [ '룰루', '밀리오', '쓰레쉬' ],
+            },
+            // 카이사
+            kaisa: {
+                goodAgainst: [ '베인', '시비르', '트위치', '코그모' ],
+                badAgainst: [ '드레이븐', '코그모', '바루스', '애쉬', '케이틀린', '칼리스타', '카르마', '제라스', '라칸', '노틸러스' ],
+                goodWith: [ '노틸러스', '아무무', '블리츠크랭크', '레오나' ],
+            },
+            // 칼리스타
+            kalista: {
+                goodAgainst: [ '이즈리얼', '애쉬', '코그모', '스몰더', '베인', '시비르' ],
+                badAgainst: [ '코그모', '드레이븐', '애쉬', '바루스', '질리언', '알리스타', '노틸러스', '라칸' ],
+                goodWith: [ '레나타 글라스크', '아무무', '밀리오' ],
+            },
+            // 케이틀린
+            caitlyn: {
+                goodAgainst: [ '베인', '카이사', '코그모', '사미라', '드레이븐', '루시안' ],
+                badAgainst: [ '진', '바루스', '미스 포츈', '징크스', '아펠리오스', '칼리스타', '애쉬', '블리츠크랭크', '제라스', '럭스', '파이크' ],
+                goodWith: [ '럭스', '밀리오', '쓰레쉬', '블리츠크랭크', '노틸러스' ],
+            },
+            // 코그모
+            kogmaw: {
+                goodAgainst: [ '아펠리오스', '카이사', '시비르' ],
+                badAgainst: [ '드레이븐', '트리스타나', '루시안', '사미라', '칼리스타', '징크스', '트위치', '케이틀린', '애쉬' ],
+                goodWith: [ '룰루', '밀리오', '잔나', '브라움', '탐 켄치', '소라카' ],
+            },
+            // 트리스타나
+            tristana: {
+                goodAgainst: [ '코그모', '징크스', '스몰더', '트위치', '베인' ],
+                badAgainst: [ '케이틀린', '드레이븐', '사미라', '자야', '알리스타', '렐', '마오카이', '쓰레쉬', '브라움' ],
+                goodWith: [ '룰루', '알리스타', '밀리오' ],
+            },
+            // 트위치
+            twitch: {
+                goodAgainst: [ '애쉬', '진', '코그모', '케이틀린' ],
+                badAgainst: [ '바루스', '케이틀린', '자야', '칼리스타', '드레이븐', '브라움', '알리스타', '아무무', '레오나' ],
+                goodWith: [ '룰루', '밀리오', '라칸', '타릭', '브라움', '탐 켄치' ],
+            },
+        };
+
+        // 4) 이름배열을 ID배열로 변환한 상성 데이터
+        const matchups = Object.fromEntries(
+            Object.entries(matchupNames).map(([adcId, v]) => [
+                adcId,
+                {
+                    goodAgainst: toIds(v.goodAgainst),
+                    badAgainst: toIds(v.badAgainst),
+                    goodWith: toIds(v.goodWith),
+                }
+            ])
+        );
+
         // --- DOM 요소 ---
         const championGrid = document.getElementById('champion-grid');
         const detailsModal = document.getElementById('details-modal');
@@ -377,17 +531,17 @@
         }
 
         /** 챔피언 그리드를 채우는 함수 */
-        function populateChampionGrid(champions) {
+        function populateChampionGrid(list) {
             championGrid.innerHTML = '';
             
-            if (champions.length === 0) {
+            if (list.length === 0) {
                 noResults.classList.remove('hidden');
                 return;
             }
             
             noResults.classList.add('hidden');
             
-            champions.forEach((champion, index) => {
+            list.forEach((champion, index) => {
                 const card = document.createElement('div');
                 card.className = 'champion-card rounded-2xl overflow-hidden cursor-pointer group relative';
                 card.dataset.id = champion.id;
@@ -421,7 +575,7 @@
 
         /** 상세 정보 모달 표시 */
         function showDetailsModal(championId) {
-            const champion = championData.find(c => c.id === championId);
+            const champion = champions.find(c => c.id === championId);
             if (!champion) return;
 
             const createMatchupSection = (title, items, icon, colorClass, borderColor) => {
@@ -444,10 +598,10 @@
                             <h3 class="text-xl font-bold text-gray-300">${title}</h3>
                         </div>
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                            ${items.map(itemName => {
-                                const matchupChamp = championData.find(c => c.name === itemName) || { 
-                                    id: itemName.toLowerCase().replace(/\s/g, ''), 
-                                    name: itemName 
+                            ${items.map(itemId => {
+                                const matchupChamp = champions.find(c => c.id === itemId) || { 
+                                    id: itemId,
+                                    name: nameById[itemId] || itemId
                                 };
                                 const imageUrl = `data/${matchupChamp.id}.png`;
                                 return `
@@ -496,9 +650,9 @@
                     
                     <!-- Matchup Stats -->
                     <div class="stats-grid">
-                        ${createMatchupSection('👍 유리한 상대', champion.goodAgainst, '🟢', 'text-green-400', 'border-green-400')}
-                        ${createMatchupSection('👎 불리한 상대', champion.badAgainst, '🔴', 'text-red-400', 'border-red-400')}
-                        ${createMatchupSection('❤️ 최고의 파트너', champion.goodWith, '💖', 'text-pink-400', 'border-pink-400')}
+                        ${createMatchupSection('👍 유리한 상대', (matchups[championId] || {}).goodAgainst, '🟢', 'text-green-400', 'border-green-400')}
+                        ${createMatchupSection('👎 불리한 상대', (matchups[championId] || {}).badAgainst, '🔴', 'text-red-400', 'border-red-400')}
+                        ${createMatchupSection('❤️ 최고의 파트너', (matchups[championId] || {}).goodWith, '💖', 'text-pink-400', 'border-pink-400')}
                     </div>
                 </div>
             `;
@@ -522,7 +676,7 @@
         /** 검색 처리 함수 */
         function handleSearch() {
             const searchTerm = searchInput.value.toLowerCase().trim();
-            const filteredChampions = championData.filter(champion => 
+            const filteredChampions = champions.filter(champion => 
                 champion.role === 'adc' && champion.name.toLowerCase().includes(searchTerm)
             );
             populateChampionGrid(filteredChampions);
@@ -531,7 +685,7 @@
         // --- 이벤트 리스너 ---
         document.addEventListener('DOMContentLoaded', () => {
             createParticles();
-            const adcs = championData.filter(c => c.role === 'adc');
+            const adcs = champions.filter(c => c.role === 'adc');
             populateChampionGrid(adcs);
         });
         
